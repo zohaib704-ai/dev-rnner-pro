@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Language Code Compiler</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CodeMirror for Code Editor -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-code"></i>
+                <span>CodeCompiler</span>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" onclick="showSection('home')">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#compiler" class="nav-link" onclick="showSection('compiler')">
+                    <i class="fas fa-exchange-alt"></i> Compiler
+                </a>
+                <a href="#history" class="nav-link" onclick="showSection('history')">
+                    <i class="fas fa-history"></i> History
+                </a>
+                <a href="#snippets" class="nav-link" onclick="showSection('snippets')">
+                    <i class="fas fa-save"></i> Snippets
+                </a>
+                <a href="#profile" class="nav-link" onclick="showSection('profile')" id="profileLink">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+            </div>
+            
+            <div class="nav-auth" id="authButtons">
+                <button class="btn btn-outline" onclick="showAuthModal('login')">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="btn btn-primary" onclick="showAuthModal('register')">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </div>
+            
+            <div class="user-info" id="userInfo" style="display: none;">
+                <div class="user-avatar" id="userAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span id="usernameDisplay"></span>
+                    <button class="btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1 class="hero-title">Multi-Language Code Compiler</h1>
+                <p class="hero-subtitle">Convert, Execute, and Analyze code in 11+ programming languages</p>
+                
+                <div class="hero-features">
+                    <div class="feature">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h3>Code Conversion</h3>
+                        <p>Convert between Python, JavaScript, Java, C++, and more</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI Assistance</h3>
+                        <p>Get intelligent code analysis and optimization suggestions</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Live Execution</h3>
+                        <p>Run code directly in your browser with instant results</p>
+                    </div>
+                </div>
+                
+                <button class="btn btn-lg btn-primary" onclick="showSection('compiler')">
+                    <i class="fas fa-play"></i> Start Compiling
+                </button>
+            </div>
+            
+            <div class="languages-showcase">
+                <h2>Supported Languages</h2>
+                <div class="languages-grid" id="languagesGrid">
+                    <!-- Languages will be loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Compiler Section -->
+        <section id="compiler" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-code"></i> Code Compiler</h2>
+                <p>Write, convert, and execute code in multiple languages</p>
+            </div>
+            
+            <div class="compiler-container">
+                <!-- Source Panel -->
+                <div class="code-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-file-code"></i> Source Code</h3>
+                        <div class="panel-controls">
+                            <select id="sourceLanguage" class="language-select">
+                                <!-- Languages loaded by JS -->
+                            </select>
+                            <button class="btn btn-sm" onclick="loadExample()">
+                                <i class="fas fa-download"></i> Load Example
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="sourceCode" class="code-editor" placeholder="Write your code here..."></textarea>
+                </div>
+                
+                <!-- Control Panel -->
+                <div class="control-panel">
+                    <div class="controls-group">
+                        <h4>Target Language</h4>
+                        <select id="targetLanguage" class="language-select">
+                            <!-- Languages loaded by JS -->
+                        </select>
+                    </div>
+                    
+                    <div class="controls-group">
+                        <h4>AI Assistance</h4>
+                        <label class="toggle">
+                            <input type="checkbox" id="aiToggle" checked>
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Enable AI</span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block" onclick="convertCode()">
+                        <i class="fas fa-exchange-alt"></i> Convert Code
+                    </button>
+                    
+                    <button class="btn btn-success btn-block" onclick="executeCode()">
+                        <i class="fas fa-play"></i> Execute Code
+                    </button>
+                    
+                    <button class="btn btn-info btn-block" onclick="analyzeCode()">
+                        <i class="fas fa-search"></i> Analyze Code
+                    </button>
+                    
+                    <button class="btn btn-outline btn-block" onclick="saveSnippet()">
+                        <i class="fas fa-save"></i> Save Snippet
+                    </button>
+                </div>
+                
+                <!-- Output Panel -->
+                <div class="code-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-terminal"></i> Output</h3>
+                        <div class="panel-controls">
+                            <button class="btn btn-sm btn-outline" onclick="clearOutput()">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                            <button class="btn btn-sm btn-outline" onclick="copyOutput()">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="outputCode" class="code-editor output" placeholder="Converted code and output will appear here..." readonly></textarea>
+                </div>
+            </div>
+            
+            <!-- Output Display -->
+            <div class="output-display">
+                <h3><i class="fas fa-info-circle"></i> Analysis & Results</h3>
+                <div id="outputDisplay" class="output-content">
+                    Ready to compile! Write some code and click Convert or Execute.
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-history"></i> Conversion History</h2>
+                <button class="btn btn-outline" onclick="clearHistory()">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+            
+            <div class="history-grid" id="historyGrid">
+                <!-- History items loaded by JS -->
+            </div>
+        </section>
+
+        <!-- Snippets Section -->
+        <section id="snippets" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-save"></i> Saved Snippets</h2>
+                <button class="btn btn-primary" onclick="showSnippetModal()">
+                    <i class="fas fa-plus"></i> New Snippet
+                </button>
+            </div>
+            
+            <div class="snippets-grid" id="snippetsGrid">
+                <!-- Snippets loaded by JS -->
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large" id="profileAvatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="profileName">Guest User</h2>
+                            <p id="profileEmail">Not logged in</p>
+                            <p class="profile-joined" id="profileJoined">Joined: --</p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-value" id="totalConversions">0</div>
+                            <div class="stat-label">Conversions</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="totalSnippets">0</div>
+                            <div class="stat-label">Snippets</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="aiUsageCount">0</div>
+                            <div class="stat-label">AI Uses</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Login</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="authForm">
+                    <div id="registerFields" class="form-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="registerUsername">Username</label>
+                            <input type="text" id="registerUsername" placeholder="Choose a username">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="authEmail">Email</label>
+                        <input type="email" id="authEmail" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="authPassword">Password</label>
+                        <input type="password" id="authPassword" placeholder="Enter your password">
+                    </div>
+                    <button type="button" class="btn btn-primary btn-block" onclick="submitAuth()" id="authSubmit">
+                        Login
+                    </button>
+                </form>
+                <div class="auth-switch">
+                    <span id="authSwitchText">Don't have an account?</span>
+                    <button class="btn-link" onclick="switchAuthMode()" id="authSwitchBtn">
+                        Register
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="snippetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Save Code Snippet</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="snippetTitle">Title</label>
+                    <input type="text" id="snippetTitle" placeholder="My Awesome Code">
+                </div>
+                <div class="form-group">
+                    <label for="snippetDescription">Description</label>
+                    <textarea id="snippetDescription" placeholder="What does this code do?" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="snippetTags">Tags (comma separated)</label>
+                    <input type="text" id="snippetTags" placeholder="javascript, algorithm, sorting">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="saveNewSnippet()">
+                    Save Snippet
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-code"></i> CodeCompiler</h3>
+                <p>A multi-language code conversion and execution platform</p>
+            </div>
+            <div class="footer-section">
+                <h4>Features</h4>
+                <a href="#compiler" onclick="showSection('compiler')">Code Compiler</a>
+                <a href="#history" onclick="showSection('history')">Conversion History</a>
+                <a href="#snippets" onclick="showSection('snippets')">Saved Snippets</a>
+            </div>
+            <div class="footer-section">
+                <h4>Languages</h4>
+                <span>Python</span>
+                <span>JavaScript</span>
+                <span>Java</span>
+                <span>C++</span>
+                <span>11+ more</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CodeCompiler. Built for learning purposes.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/php/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/sql/sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/htmlmixed/htmlmixed.min.js"></script>
+    
+    <!-- Our JS Files -->
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/compiler.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
